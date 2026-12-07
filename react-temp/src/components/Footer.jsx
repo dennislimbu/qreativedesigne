@@ -1,42 +1,19 @@
+import { contactEmail, socials } from '../data/contact';
+
 function Footer() {
   return (
-    <footer className="d-flex flex-column align-items-center justify-content-center py-2">
-      <div className="mb-2">
-        <a
-          href="https://www.instagram.com/qreativedesigner/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-2"
-          aria-label="Instagram"
-          style={{ color: '#000' }}
-        >
-          <i className="fa-brands fa-instagram footer-icon"></i>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/qreativegraphicdesigner/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-2"
-          aria-label="LinkedIn"
-          style={{ color: '#000' }}
-        >
-          <i className="fa-brands fa-linkedin footer-icon"></i>
-        </a>
-
-        <a
-          href="mailto:qreativedesigner@gmail.com"
-          className="mx-2"
-          aria-label="Email"
-          style={{ color: '#000' }}
-        >
-          <i className="fa-solid fa-envelope footer-icon"></i>
+    <footer className="site-footer">
+      <div className="footer-links">
+        {socials.map((s) => (
+          <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+            <i className={`${s.icon} footer-icon`}></i>
+          </a>
+        ))}
+        <a href={`mailto:${contactEmail}`} aria-label="Email">
+          <i className="fa-regular fa-envelope footer-icon"></i>
         </a>
       </div>
-
-      <small className="text-muted">
-        © {new Date().getFullYear()} QreativeDesign
-      </small>
+      <small>© {new Date().getFullYear()} QreativeDesign</small>
     </footer>
   );
 }

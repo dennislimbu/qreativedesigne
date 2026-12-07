@@ -2,7 +2,7 @@
  * Interactive pond for the home page (no libraries).
  *
  * Layers, bottom to top:
- *   1. "Under water": a 2D canvas with the water colour and the project cards,
+ *   1. "Under water": a 2D canvas with the paper texture and the project cards,
  *      which drift around like koi and swim away from the cursor.
  *   2. "Surface": a WebGL shader that bends (refracts) layer 1 through the
  *      ripples and adds moving caustic light and highlights.
@@ -26,9 +26,18 @@ const DEFAULTS = {
   refraction: 0.035,   // how much the waves bend what's underneath
   cardSpeed: 26,       // cruising speed of the cards, px per second
   fleeRadius: 170,     // cards swim away from the cursor inside this distance
-  waterTop: '#2b8ea6', // water colours (top-left lighter, bottom-right deeper)
-  waterDeep: '#0f4656',
-  tint: 'rgba(18, 92, 112, 0.22)', // colour laid over the cards so they look submerged
+  // What's under the water: a tiling paper texture (falls back to paperColor)
+  paperImage: '/images/theme/paper.webp',
+  paperColor: '#f5f2ec',
+  paperTileSize: 512,          // CSS px, same as the page background
+  tint: 'rgba(214, 228, 226, 0.08)', // faint cool wash so the cards read as submerged
+  cardShadow: 'rgba(70, 45, 30, 0.28)',
+  cardBorder: '#fbf9f5',
+  // Surface lighting (tuned for light paper; raise caustics for darker water)
+  caustics: 0.025,   // strength of the moving light lines
+  highlight: 0.45,  // brightness on ripple slopes facing the light
+  shadow: 0.30,     // shade on slopes facing away
+  vignette: 0.08,
 };
 
 const VERT = `
@@ -53,6 +62,10 @@ uniform vec2 uResolution;
 uniform float uTime;
 uniform float uRefraction;
 uniform float uAmbient;
+uniform float uCaustics;
+uniform float uHighlight;
+uniform float uShadow;
+uniform float uVignette;
 
 vec2 hash2(vec2 p) {
   p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -103,17 +116,17 @@ void main() {
   // caustic light, bent by the same waves
   vec2 cp = (ruv * vec2(aspect, 1.0)) * 5.0;
   float c = caustic(cp, uTime * 0.6) * 0.6 + caustic(cp * 1.9 + 3.7, uTime * 0.8) * 0.4;
-  col += c * 0.065 * vec3(0.85, 1.0, 0.95);
+  col += (c - 0.12) * uCaustics * vec3(0.95, 1.0, 1.0);
 
   // sun glints on ripple slopes
   vec3 light = normalize(vec3(-0.45, 0.6, 1.0));
   float lit = dot(n, light) - light.z;
-  col += max(lit, 0.0) * 1.1 * vec3(0.95, 1.0, 1.0);
-  col -= max(-lit, 0.0) * 0.35;
+  col += max(lit, 0.0) * uHighlight;
+  col -= max(-lit, 0.0) * uShadow * vec3(0.85, 0.95, 1.0); // warm-toned shade
 
   // soft vignette
   vec2 v = uv - 0.5;
-  col *= 1.0 - dot(v, v) * 0.55;
+  col *= 1.0 - dot(v, v) * uVignette;
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
@@ -159,9 +172,14 @@ function setupGL(canvas, opt) {
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
   const u = {};
-  ['uHeight', 'uScene', 'uTexel', 'uResolution', 'uTime', 'uRefraction', 'uAmbient'].forEach((k) => {
+  ['uHeight', 'uScene', 'uTexel', 'uResolution', 'uTime', 'uRefraction', 'uAmbient',
+    'uCaustics', 'uHighlight', 'uShadow', 'uVignette'].forEach((k) => {
     u[k] = gl.getUniformLocation(prog, k);
   });
+  gl.uniform1f(u.uCaustics, opt.caustics);
+  gl.uniform1f(u.uHighlight, opt.highlight);
+  gl.uniform1f(u.uShadow, opt.shadow);
+  gl.uniform1f(u.uVignette, opt.vignette);
   gl.uniform1i(u.uHeight, 0);
   gl.uniform1i(u.uScene, 1);
   gl.uniform1f(u.uRefraction, opt.refraction);
@@ -213,25 +231,24 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
   let W = 0, H = 0, scale = 1, gw = 0, gh = 0;
   let cur, prev, bytes;
 
+  const paper = new Image();
+  if (opt.paperImage) {
+    paper.src = opt.paperImage;
+    paper.addEventListener('load', () => { if (W) drawBackdrop(); });
+  }
+
   function drawBackdrop() {
     backdrop.width = scene.width;
     backdrop.height = scene.height;
     const b = backdrop.getContext('2d');
-    const g = b.createLinearGradient(0, 0, backdrop.width, backdrop.height);
-    g.addColorStop(0, opt.waterTop);
-    g.addColorStop(1, opt.waterDeep);
-    b.fillStyle = g;
+    b.fillStyle = opt.paperColor;
     b.fillRect(0, 0, backdrop.width, backdrop.height);
-    // soft lighter patches, like light through deeper and shallower water
-    for (let i = 0; i < 5; i++) {
-      const x = (0.15 + 0.7 * ((i * 0.37) % 1)) * backdrop.width;
-      const y = (0.2 + 0.6 * ((i * 0.61) % 1)) * backdrop.height;
-      const r = Math.max(backdrop.width, backdrop.height) * (0.25 + 0.1 * (i % 3));
-      const rg = b.createRadialGradient(x, y, 0, x, y, r);
-      rg.addColorStop(0, 'rgba(160, 230, 240, 0.10)');
-      rg.addColorStop(1, 'rgba(160, 230, 240, 0)');
-      b.fillStyle = rg;
-      b.fillRect(0, 0, backdrop.width, backdrop.height);
+    if (paper.complete && paper.naturalWidth) {
+      // tile the paper at the same size as the page background, so they match
+      const tile = opt.paperTileSize * scale;
+      for (let y = 0; y < backdrop.height; y += tile) {
+        for (let x = 0; x < backdrop.width; x += tile) b.drawImage(paper, x, y, tile, tile);
+      }
     }
   }
 
@@ -362,11 +379,11 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
       ctx.translate(f.x, f.y);
       ctx.rotate(tilt);
       // shadow on the pond floor
-      ctx.shadowColor = 'rgba(2, 25, 33, 0.55)';
+      ctx.shadowColor = opt.cardShadow;
       ctx.shadowBlur = 24;
       ctx.shadowOffsetX = 10;
       ctx.shadowOffsetY = 16;
-      ctx.fillStyle = '#fbf8ee';
+      ctx.fillStyle = opt.cardBorder;
       roundRect(ctx, -w / 2 - pad, -h / 2 - pad, w + pad * 2, h + pad * 2, pad * 1.4);
       ctx.fill();
       ctx.shadowColor = 'transparent';

@@ -1,0 +1,221 @@
+/* =========================================================
+   SITE THEME
+   One place for the colours, fonts and shared styles used by
+   every page. Change a value here and the whole site follows.
+   ========================================================= */
+
+:root {
+  /* Colours */
+  --color-paper: #f5f2ec;        /* page background (with the paper texture) */
+  --color-paper-light: #faf8f4;  /* cards, inputs */
+  --color-blush: #f9e1d7;        /* soft accent background */
+  --color-rust: #9f4420;         /* headings, buttons, links */
+  --color-rust-dark: #7c3317;    /* hover / pressed */
+  --color-ink: #3b302a;          /* body text */
+  --color-muted: #75675e;        /* secondary text */
+  --color-line: #3b302a;         /* thin borders (inputs, dividers) */
+  --color-line-soft: rgba(59, 48, 42, 0.18);
+
+  /* Fonts (loaded in main.jsx from @fontsource, so no Google Fonts request) */
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Jost', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Texture */
+  --paper-texture: url('/images/theme/paper.webp');
+
+  /* Shape and motion */
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(60, 38, 25, 0.10);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Layout */
+  --nav-height: 72px;
+  --page-max: 1200px;
+}
+
+
+/* ---------- Base ---------- */
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: var(--paper-texture);
+  background-size: 512px 512px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4,
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-rust);
+  letter-spacing: 0;
+}
+
+p {
+  color: var(--color-ink);
+}
+
+a {
+  transition: color 0.2s var(--ease);
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-rust-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rust);
+  outline-offset: 3px;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.btn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 8.5rem;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--color-rust);
+  border-radius: var(--radius-sm);
+  background: var(--color-rust);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn-theme:hover {
+  background: var(--color-rust-dark);
+  border-color: var(--color-rust-dark);
+  color: #fff;
+}
+
+.btn-theme:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-theme-outline {
+  background: transparent;
+  color: var(--color-rust);
+}
+
+.btn-theme-outline:hover {
+  background: var(--color-rust);
+  color: #fff;
+}
+
+
+/* ---------- Form fields ---------- */
+
+.field-theme label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-ink);
+}
+
+.field-theme input,
+.field-theme textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.field-theme textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.field-theme input:focus,
+.field-theme textarea:focus {
+  outline: none;
+  border-color: var(--color-rust);
+  box-shadow: 0 0 0 1px var(--color-rust);
+}
+
+
+/* ---------- Navbar ---------- */
+
+.site-nav {
+  min-height: var(--nav-height);
+  background: transparent;
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.site-nav .nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  padding: 0.4rem 0.9rem !important;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+  color: var(--color-rust);
+}
+
+.site-nav .navbar-toggler {
+  border: none;
+  box-shadow: none;
+}
+
+.site-nav .navbar-collapse.show,
+.site-nav .navbar-collapse.collapsing {
+  padding-bottom: 0.75rem;
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 1.1rem 1rem;
+  border-top: 1px solid var(--color-line-soft);
+  text-align: center;
+}
+
+.site-footer .footer-links a {
+  color: var(--color-ink);
+  margin: 0 0.5rem;
+}
+
+.site-footer .footer-links a:hover {
+  color: var(--color-rust);
+}
+
+.site-footer small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+
+/* ---------- Keep headings consistent on every page ----------
+   The serif is loaded in regular and medium weights only; heavier
+   weights set in older page styles would be faked by the browser
+   and look smudgy, so page headings are pinned to the theme here. */
+
+main h1,
+main h2 {
+  font-family: var(--font-serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}

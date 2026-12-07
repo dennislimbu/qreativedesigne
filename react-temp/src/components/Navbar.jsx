@@ -1,20 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg bg-light px-4">
+    <nav className="navbar navbar-expand-lg site-nav px-4">
       <div className="container-fluid">
         {/* Logo */}
-        <Link className="navbar-brand t" to="/">
+        <Link className="navbar-brand" to="/">
           <img
             src="/images/home/logo/Q.png"
-            alt="Qreative Designe Logo"
-            style={{
-              height: '38px',
-              width: 'auto',
-              objectFit: 'contain',
-              display: 'inline-block',
-            }}
+            alt="QreativeDesign home"
+            style={{ height: '38px', width: 'auto', objectFit: 'contain', display: 'inline-block' }}
           />
         </Link>
 
@@ -32,27 +27,16 @@ function Navbar() {
         </button>
 
         {/* Navigation */}
-        <div
-          className="collapse navbar-collapse justify-content-end"
-          id="mainNav"
-        >
+        <div className="collapse navbar-collapse justify-content-end" id="mainNav">
           <ul className="navbar-nav">
             <li className="nav-item">
-              <Link className="nav-link" to="/projects">
-                Projects
-              </Link>
+              <NavLink className="nav-link" to="/projects">Projects</NavLink>
             </li>
-
             <li className="nav-item">
-              <Link className="nav-link" to="/about">
-                About
-              </Link>
+              <NavLink className="nav-link" to="/about">About</NavLink>
             </li>
-
             <li className="nav-item">
-              <Link className="nav-link" to="/contact">
-                Contact
-              </Link>
+              <NavLink className="nav-link" to="/contact">Contact</NavLink>
             </li>
           </ul>
         </div>

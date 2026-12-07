@@ -5,8 +5,8 @@
 
 .pond-home {
   /* fill the space between navbar and footer */
-  height: calc(100vh - 90px);
-  height: calc(100svh - 90px);
+  height: calc(100vh - var(--nav-height));
+  height: calc(100svh - var(--nav-height));
   min-height: 460px;
   padding: 0;
   position: relative;
@@ -22,7 +22,8 @@
   -webkit-user-select: none;
 
   /* shown until the water is ready (and if scripts are off) */
-  background: linear-gradient(135deg, #2b8ea6, #0f4656);
+  background: var(--color-paper) var(--paper-texture);
+  background-size: 512px 512px;
 }
 
 .pond-canvas {
@@ -49,30 +50,34 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
-  color: #fefdf0;
-  text-shadow: 0 2px 24px rgba(3, 35, 45, 0.45);
+  /* a soft paper-coloured halo keeps the text readable over passing cards */
+  text-shadow: 0 0 18px rgba(245, 242, 236, 0.9), 0 0 2px rgba(245, 242, 236, 0.8);
 }
 
 .pond-hero h1 {
   margin: 0;
-  font-size: clamp(4.2rem, 13vw, 11rem);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: inherit;
+  font-family: var(--font-serif);
+  font-size: clamp(4.2rem, 13vw, 10.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--color-rust);
 }
 
 .pond-hero .home-intro {
-  margin: 0 0 0.4rem;
-  font-size: clamp(1rem, 1.4vw, 1.3rem);
-  letter-spacing: 0.02em;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-style: italic;
+  color: var(--color-rust);
 }
 
 .pond-hero .home-categories {
-  margin: 1.1rem 0 0;
-  font-size: clamp(0.75rem, 1vw, 0.95rem);
-  letter-spacing: 0.08em;
-  opacity: 0.9;
+  margin: 1.4rem 0 0;
+  font-size: clamp(0.72rem, 0.9vw, 0.85rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink);
 }
 
 
@@ -93,12 +98,14 @@
   top: 0;
   padding: 0.4rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(10, 60, 72, 0.35);
+  border: 1px solid rgba(159, 68, 32, 0.55);
+  background: rgba(250, 248, 244, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  color: #fefdf0;
-  font-size: 0.85rem;
+  color: var(--color-rust);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(70, 45, 30, 0.08);
   white-space: nowrap;
   pointer-events: auto;
   will-change: transform;
@@ -112,9 +119,9 @@
 
 .pond-label:hover,
 .pond-label:focus-visible {
-  background: rgba(254, 253, 191, 0.92);
-  border-color: #fefdbf;
-  color: #0f4656;
+  background: var(--color-rust);
+  border-color: var(--color-rust);
+  color: #fff;
 }
 
 .pond-label span {
@@ -133,7 +140,7 @@
   z-index: 1;
   width: clamp(60px, 8vw, 110px);
   pointer-events: none;
-  filter: drop-shadow(6px 10px 10px rgba(2, 30, 38, 0.4));
+  filter: drop-shadow(5px 8px 8px rgba(70, 45, 30, 0.25));
   animation: pond-bob 6s ease-in-out infinite;
 }
 
@@ -158,7 +165,7 @@
   z-index: 2;
   margin: 0;
   transform: translateX(-50%);
-  color: rgba(254, 253, 240, 0.75);
+  color: var(--color-muted);
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: lowercase;
@@ -182,8 +189,8 @@
 
 @media (max-width: 600px) {
   .pond-home {
-    height: calc(100vh - 80px);
-    height: calc(100svh - 80px);
+    height: calc(100vh - var(--nav-height));
+    height: calc(100svh - var(--nav-height));
   }
 
   .pond-label {

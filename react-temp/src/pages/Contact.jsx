@@ -103,7 +103,7 @@ function Contact() {
 
           <div className="field-theme">
             <label htmlFor="message">Message *</label>
-            <textarea id="message" name="message" rows="4" maxLength={MAX_MESSAGE} required
+            <textarea id="message" name="message" rows="5" maxLength={MAX_MESSAGE} required
               value={form.message} onChange={handleChange} />
             <span className="contact-count">{form.message.length}/{MAX_MESSAGE}</span>
           </div>

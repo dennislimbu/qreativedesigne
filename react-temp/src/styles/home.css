@@ -65,7 +65,7 @@
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: -0.01em;
-  color: var(--color-rust);
+  color: var(--color-primary);
 }
 
 .pond-hero .home-intro {
@@ -73,7 +73,7 @@
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, 2vw, 1.8rem);
   font-style: italic;
-  color: var(--color-rust);
+  color: var(--color-primary);
 }
 
 .pond-hero .home-categories {
@@ -105,14 +105,14 @@
   min-height: 40px; /* comfortable to tap */
   padding: 0.5rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(159, 68, 32, 0.55);
+  border: 1px solid rgba(0, 74, 173, 0.45);
   background: rgba(250, 248, 244, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  color: var(--color-rust);
+  color: var(--color-primary);
   font-size: 0.9rem;
   letter-spacing: 0.03em;
-  box-shadow: 0 4px 14px rgba(70, 45, 30, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 30, 80, 0.08);
   white-space: nowrap;
   pointer-events: auto;
   will-change: transform;
@@ -127,8 +127,8 @@
 .pond-label:hover,
 .pond-label.is-active,
 .pond-label:focus-visible {
-  background: var(--color-rust);
-  border-color: var(--color-rust);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #fff;
 }
 
@@ -148,7 +148,7 @@
   z-index: 1;
   width: clamp(60px, 8vw, 110px);
   pointer-events: none;
-  filter: drop-shadow(5px 8px 8px rgba(70, 45, 30, 0.25));
+  filter: drop-shadow(5px 8px 8px rgba(0, 30, 80, 0.2));
   animation: pond-bob 6s ease-in-out infinite;
 }
 

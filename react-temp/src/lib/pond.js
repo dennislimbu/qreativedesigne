@@ -32,7 +32,7 @@ const DEFAULTS = {
   paperColor: '#f5f2ec',
   paperTileSize: 512,          // CSS px, same as the page background
   tint: 'rgba(214, 228, 226, 0.08)', // faint cool wash so the cards read as submerged
-  cardShadow: 'rgba(70, 45, 30, 0.28)',
+  cardShadow: 'rgba(20, 35, 60, 0.26)',
   cardBorder: '#fbf9f5',
   // Surface lighting (tuned for light paper; raise caustics for darker water)
   caustics: 0.025,   // strength of the moving light lines
@@ -123,7 +123,7 @@ void main() {
   vec3 light = normalize(vec3(-0.45, 0.6, 1.0));
   float lit = dot(n, light) - light.z;
   col += max(lit, 0.0) * uHighlight;
-  col -= max(-lit, 0.0) * uShadow * vec3(0.85, 0.95, 1.0); // warm-toned shade
+  col -= max(-lit, 0.0) * uShadow * vec3(1.0, 0.97, 0.92); // slightly cool shade
 
   // soft vignette
   vec2 v = uv - 0.5;

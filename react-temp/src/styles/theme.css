@@ -8,13 +8,14 @@
   /* Colours */
   --color-paper: #f5f2ec;        /* page background (with the paper texture) */
   --color-paper-light: #faf8f4;  /* cards, inputs */
-  --color-blush: #f9e1d7;        /* soft accent background */
-  --color-rust: #9f4420;         /* headings, buttons, links */
-  --color-rust-dark: #7c3317;    /* hover / pressed */
-  --color-ink: #3b302a;          /* body text */
-  --color-muted: #75675e;        /* secondary text */
-  --color-line: #3b302a;         /* thin borders (inputs, dividers) */
-  --color-line-soft: rgba(59, 48, 42, 0.18);
+  --color-primary: #004aad;      /* headings, sub-headings, buttons, links */
+  --color-secondary: #1f80ff;    /* hovers, highlights, progress bars */
+  --color-primary-hover: #1f80ff;
+  --color-tint: #e4eeff;         /* soft blue background (selection, hovers) */
+  --color-ink: #000000;          /* body text */
+  --color-muted: #555555;        /* secondary text */
+  --color-line: #1a1a1a;         /* thin borders (inputs) */
+  --color-line-soft: rgba(0, 0, 0, 0.12);
 
   /* Fonts (loaded in main.jsx from @fontsource, so no Google Fonts request) */
   --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
@@ -26,7 +27,7 @@
   /* Shape and motion */
   --radius-sm: 2px;
   --radius-pill: 999px;
-  --shadow-soft: 0 10px 30px rgba(60, 38, 25, 0.10);
+  --shadow-soft: 0 10px 30px rgba(0, 30, 80, 0.10);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* Layout */
@@ -51,7 +52,7 @@ h1, h2, h3, h4,
 .font-serif {
   font-family: var(--font-serif);
   font-weight: 500;
-  color: var(--color-rust);
+  color: var(--color-primary);
   letter-spacing: 0;
 }
 
@@ -64,12 +65,12 @@ a {
 }
 
 ::selection {
-  background: var(--color-blush);
-  color: var(--color-rust-dark);
+  background: var(--color-tint);
+  color: var(--color-primary-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-rust);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -83,9 +84,9 @@ a {
   gap: 0.5rem;
   min-width: 8.5rem;
   padding: 0.6rem 1.6rem;
-  border: 1px solid var(--color-rust);
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-sm);
-  background: var(--color-rust);
+  background: var(--color-primary);
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -95,8 +96,8 @@ a {
 }
 
 .btn-theme:hover {
-  background: var(--color-rust-dark);
-  border-color: var(--color-rust-dark);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   color: #fff;
 }
 
@@ -107,11 +108,11 @@ a {
 
 .btn-theme-outline {
   background: transparent;
-  color: var(--color-rust);
+  color: var(--color-primary);
 }
 
 .btn-theme-outline:hover {
-  background: var(--color-rust);
+  background: var(--color-primary);
   color: #fff;
 }
 
@@ -145,8 +146,8 @@ a {
 .field-theme input:focus,
 .field-theme textarea:focus {
   outline: none;
-  border-color: var(--color-rust);
-  box-shadow: 0 0 0 1px var(--color-rust);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
 }
 
 
@@ -155,7 +156,7 @@ a {
 .site-nav {
   min-height: var(--nav-height);
   background: transparent;
-  border-bottom: 1px solid var(--color-line-soft);
+  border: none;
 }
 
 .site-nav .nav-link {
@@ -168,7 +169,7 @@ a {
 
 .site-nav .nav-link:hover,
 .site-nav .nav-link.active {
-  color: var(--color-rust);
+  color: var(--color-primary);
 }
 
 .site-nav .navbar-toggler {
@@ -185,18 +186,18 @@ a {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 1.1rem 1rem;
-  border-top: 1px solid var(--color-line-soft);
+  padding: 0.8rem 1rem 0.9rem;
+  border: none;
   text-align: center;
 }
 
 .site-footer .footer-links a {
-  color: var(--color-ink);
+  color: var(--color-primary);
   margin: 0 0.5rem;
 }
 
 .site-footer .footer-links a:hover {
-  color: var(--color-rust);
+  color: var(--color-secondary);
 }
 
 .site-footer small {
@@ -218,4 +219,16 @@ main h2 {
   font-family: var(--font-serif) !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
+}
+
+
+/* ---------- Links ----------
+   Links in page content are blue; nav links keep their own style above. */
+
+main a:not(.btn-theme):not(.pond-label) {
+  color: var(--color-primary);
+}
+
+main a:not(.btn-theme):not(.pond-label):hover {
+  color: var(--color-secondary);
 }

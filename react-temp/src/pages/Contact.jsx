@@ -58,7 +58,6 @@ function Contact() {
   return (
     <main className="contact-page">
       <div className="contact-layout">
-        {/* Left: intro and details */}
         <section className="contact-intro">
           <h1>Get in Touch</h1>
           <p className="contact-lead">I’d like to hear from you!</p>
@@ -67,25 +66,21 @@ function Contact() {
             please use the contact form.
           </p>
 
-          <ul className="contact-details">
-            <li>
+          <div className="contact-details">
+            <a className="contact-email" href={`mailto:${contactEmail}`}>
               <i className="fa-regular fa-envelope" aria-hidden="true"></i>
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-            </li>
-            <li>
-              <i className="fa-regular fa-thumbs-up" aria-hidden="true"></i>
-              <span className="contact-socials">
-                {socials.map((s) => (
-                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-                    <i className={s.icon}></i>
-                  </a>
-                ))}
-              </span>
-            </li>
-          </ul>
+              {contactEmail}
+            </a>
+            <span className="contact-socials">
+              {socials.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                  <i className={s.icon}></i>
+                </a>
+              ))}
+            </span>
+          </div>
         </section>
 
-        {/* Right: form */}
         <form className="contact-form" onSubmit={handleSubmit} noValidate={false}>
           <div className="contact-row">
             <div className="field-theme">
@@ -108,7 +103,7 @@ function Contact() {
 
           <div className="field-theme">
             <label htmlFor="message">Message *</label>
-            <textarea id="message" name="message" rows="5" maxLength={MAX_MESSAGE} required
+            <textarea id="message" name="message" rows="4" maxLength={MAX_MESSAGE} required
               value={form.message} onChange={handleChange} />
             <span className="contact-count">{form.message.length}/{MAX_MESSAGE}</span>
           </div>

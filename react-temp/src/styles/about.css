@@ -1,158 +1,249 @@
 /* =========================================
    ABOUT PAGE (uses theme.css)
-   Sized to fit one laptop screen between the navbar and footer.
+   One centred column, sized to fit a laptop screen.
 ========================================= */
 
 .about-page {
-  --footer-space: 84px;
+  --footer-space: 76px;
   min-height: calc(100vh - var(--nav-height) - var(--footer-space));
   min-height: calc(100svh - var(--nav-height) - var(--footer-space));
-  width: min(1040px, 100%);
+  width: min(720px, 100%);
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vh, 3rem) 1.5rem clamp(1.5rem, 4vh, 2.5rem);
+  padding: clamp(0.5rem, 2vh, 2rem) 1.5rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .about-title {
-  margin: 0 0 clamp(1.5rem, 5vh, 3.2rem);
-  text-align: center;
-  font-size: clamp(2.8rem, 7vh, 4.4rem);
+  margin: 0 0 clamp(0.5rem, 1.6vh, 1.2rem);
+  font-size: clamp(2.5rem, 6vh, 4rem);
   line-height: 1;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 7vw, 6rem);
-  align-items: start;
+
+/* ---------- Intro ---------- */
+
+.about-intro {
+  max-width: 34rem;
+  margin-bottom: clamp(0.9rem, 3vh, 2rem);
 }
 
-
-/* ---------- Left: text + photo ---------- */
-
-.about-text {
-  max-width: 24rem;
-  justify-self: end;
-}
-
-.about-text p {
-  margin: 0 0 1.1rem;
+.about-intro p {
+  margin: 0 0 0.4rem;
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-.about-text .about-hello {
+.about-intro .about-hello {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  color: var(--color-rust);
-  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
 }
 
-.about-photo {
-  margin: clamp(0.5rem, 2.5vh, 1.6rem) 0 0 2.5rem;
-  width: clamp(130px, 22vh, 190px);
-  aspect-ratio: 3 / 4;
-  padding: 8px 8px 0;
-  background: var(--color-paper-light);
-  box-shadow: var(--shadow-soft);
-  transform: rotate(-3deg);
-}
 
-.about-photo img {
+/* ---------- Skills ---------- */
+
+.about-skills {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-
-
-/* ---------- Right: software ---------- */
 
 .about-skills-title {
-  /* small label, not a big heading */
+  margin: 0 0 0.7rem;
   font-family: var(--font-sans) !important;
-  font-size: 1rem;
-  color: var(--color-ink);
-  margin: 0 0 1rem;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  color: var(--color-primary);
 }
 
-.skill-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: clamp(0.8rem, 2.5vh, 1.3rem) clamp(1rem, 2vw, 1.5rem);
+.skill-tiles {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.8rem, 2.5vw, 1.4rem);
+  margin-bottom: clamp(0.8rem, 2.4vh, 1.4rem);
 }
 
-.skill {
+.skill-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
 }
 
-.skill-tile {
+.skill-tile-icon {
   display: grid;
   place-items: center;
-  width: clamp(76px, 12.5vh, 100px);
+  width: clamp(60px, 9vh, 80px);
   aspect-ratio: 1;
   border-radius: 18%;
   background: var(--tile-bg);
   color: var(--tile-fg);
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(2.1rem, 5.6vh, 2.9rem);
+  font-size: clamp(1.8rem, 4.6vh, 2.4rem);
   letter-spacing: -0.02em;
-  box-shadow: 0 6px 16px rgba(40, 25, 15, 0.16);
-  transition: transform 0.25s var(--ease);
+  box-shadow: 0 6px 16px rgba(0, 20, 60, 0.16);
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition: transform 0.25s var(--ease), outline-color 0.2s var(--ease), opacity 0.2s var(--ease);
+  opacity: 0.72;
 }
 
-.skill:hover .skill-tile {
-  transform: translateY(-3px) rotate(-2deg);
+.skill-tile:hover .skill-tile-icon {
+  transform: translateY(-3px);
+  opacity: 1;
 }
 
-.skill-name {
-  font-size: 0.78rem;
+.skill-tile.is-active .skill-tile-icon {
+  transform: translateY(-4px) scale(1.06);
+  outline-color: var(--color-secondary);
+  opacity: 1;
+}
+
+.skill-tile-name {
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-muted);
+}
+
+.skill-tile.is-active .skill-tile-name {
+  color: var(--color-primary);
+}
+
+
+/* ---------- Skill panel and bars ---------- */
+
+.skill-panel {
+  width: min(460px, 100%);
+  padding: 0.9rem 1.3rem 1rem;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  animation: panel-in 0.35s var(--ease) both;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.skill-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.skill-panel-head h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+.skill-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.skill-percent {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-rating {
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.skill-years {
+  margin: 0.1rem 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.skill-bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 74, 173, 0.1);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--level);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  animation: bar-grow 1s var(--ease) var(--delay, 0s) both;
+}
+
+@keyframes bar-grow {
+  from { width: 0; }
+}
+
+.skill-bar--main {
+  height: 12px;
+  margin-bottom: 0.7rem;
+}
+
+.skill-areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.skill-area-name {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-bar-fill,
+  .skill-panel {
+    animation: none;
+  }
 }
 
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 720px) {
-  .about-page {
-    min-height: 0;
-    padding-top: 2.5rem;
+@media (max-width: 480px) {
+  .skill-tiles {
+    gap: 0.6rem;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+  .skill-tile-icon {
+    width: 62px;
+    font-size: 1.7rem;
   }
 
-  .about-text {
-    justify-self: start;
-  }
-
-  .about-photo {
-    margin-left: 1rem;
-  }
-
-  .skill-grid {
-    grid-template-columns: repeat(4, max-content);
-  }
-
-  .skill-tile {
-    width: 64px;
-    font-size: 1.8rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .skill-grid {
-    grid-template-columns: repeat(2, max-content);
+  .skill-tile-name {
+    font-size: 0.68rem;
   }
 }

@@ -19,14 +19,11 @@ const pondItems = projects
     image: `/images/home/pond/${p.slug}.webp`,
   }));
 
-const stickers = [
-  { src: '/images/home/pond/sticker-Stamp.webp', className: 'pond-sticker--stamp' },
-];
 
 function Home() {
   return (
     <main className="pond-home">
-      <Pond items={pondItems} stickers={stickers}>
+      <Pond items={pondItems}>
         <section className="pond-hero">
           {/* sized to the word "Portfolio" so the lines above and below
               can line up with its left and right edges */}

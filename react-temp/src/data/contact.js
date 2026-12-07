@@ -1,5 +1,5 @@
 // Contact details and social links, used by the footer and the Contact page.
-export const contactEmail = 'qreativedesigner@gmail.com';
+export const contactEmail = 'tranquynhnhu883@gmail.com';
 
 export const socials = [
   { name: 'Instagram', href: 'https://www.instagram.com/qreativedesigner/', icon: 'fa-brands fa-instagram' },

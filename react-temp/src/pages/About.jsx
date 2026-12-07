@@ -1,54 +1,105 @@
+import { useEffect, useState } from 'react';
+import { skills } from '../data/skills';
 import '../styles/about.css';
 
-// Software tiles. To add one, copy a line: `short` is the letters on the
-// tile, `bg` / `fg` its background and letter colours.
-const skills = [
-  { name: 'Adobe Photoshop', short: 'Ps', bg: '#001e36', fg: '#31a8ff' },
-  { name: 'Adobe InDesign', short: 'Id', bg: '#49021f', fg: '#ff3366' },
-  { name: 'Adobe Illustrator', short: 'Ai', bg: '#330000', fg: '#ff9a00' },
-  { name: 'Adobe Premiere Pro', short: 'Pr', bg: '#00005b', fg: '#9999ff' },
-];
+// Counts up from 0 to `value` (skipped for reduced-motion visitors).
+const prefersReducedMotion = () =>
+  !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function CountUp({ value, duration = 900 }) {
+  const [shown, setShown] = useState(() => (prefersReducedMotion() ? value : 0));
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, duration]);
+
+  return <>{shown}</>;
+}
+
+function SkillPanel({ skill }) {
+  return (
+    <div className="skill-panel" id="skill-panel" role="region" aria-live="polite" aria-label={`${skill.name} skill level`}>
+      <div className="skill-panel-head">
+        <h3>{skill.name}</h3>
+        <span className="skill-score">
+          <span className="skill-percent"><CountUp value={skill.level} />%</span>
+          <span className="skill-rating">{skill.rating}</span>
+        </span>
+      </div>
+      <p className="skill-years">{skill.years}</p>
+
+      <div className="skill-bar skill-bar--main" role="meter" aria-valuemin={0} aria-valuemax={100}
+        aria-valuenow={skill.level} aria-label="Overall">
+        <span className="skill-bar-fill" style={{ '--level': `${skill.level}%` }} />
+      </div>
+
+      <ul className="skill-areas">
+        {skill.areas.map((a, i) => (
+          <li key={a.name}>
+            <span className="skill-area-name">{a.name}</span>
+            <div className="skill-bar" role="meter" aria-valuemin={0} aria-valuemax={100}
+              aria-valuenow={a.level} aria-label={a.name}>
+              <span className="skill-bar-fill" style={{ '--level': `${a.level}%`, '--delay': `${0.15 + i * 0.12}s` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function About() {
+  const [activeId, setActiveId] = useState(skills[0].id);
+  const active = skills.find((s) => s.id === activeId);
+
   return (
     <main className="about-page">
       <h1 className="about-title">About me</h1>
 
-      <div className="about-grid">
-        <section className="about-text" aria-label="Introduction">
-          <p className="about-hello">Hi, I’m Quynh-Nhu!</p>
-          <p>
-            A creative, passionate graphic designer who has a love for visual
-            storytelling that brings ideas to life.
-          </p>
-          <p>
-            I’m drawn to the city’s energy, love getting lost in games and books,
-            and always welcome a dog’s company.
-          </p>
+      <section className="about-intro" aria-label="Introduction">
+        <p className="about-hello">Hi, I’m Quynh-Nhu!</p>
+        <p>
+          A creative, passionate graphic designer who has a love for visual
+          storytelling that brings ideas to life.
+        </p>
+        <p>
+          I’m drawn to the city’s energy, love getting lost in games and books,
+          and always welcome a dog’s company.
+        </p>
+      </section>
 
-          <figure className="about-photo">
-            <img src="/images/about/me-portrait.webp" alt="Caricature drawing of Quynh-Nhu" />
-          </figure>
-        </section>
+      <section className="about-skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="about-skills-title">Software / Skills</h2>
 
-        <section className="about-skills" aria-labelledby="skills-heading">
-          <h2 id="skills-heading" className="about-skills-title">Software / Skills</h2>
-          <ul className="skill-grid">
-            {skills.map((s) => (
-              <li key={s.short} className="skill">
-                <span
-                  className="skill-tile"
-                  style={{ '--tile-bg': s.bg, '--tile-fg': s.fg }}
-                  aria-hidden="true"
-                >
-                  {s.short}
-                </span>
-                <span className="skill-name">{s.name.replace('Adobe ', '')}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+        <div className="skill-tiles" role="group" aria-label="Choose a program">
+          {skills.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`skill-tile ${s.id === activeId ? 'is-active' : ''}`}
+              style={{ '--tile-bg': s.bg, '--tile-fg': s.fg }}
+              aria-pressed={s.id === activeId}
+              aria-controls="skill-panel"
+              onClick={() => setActiveId(s.id)}
+            >
+              <span className="skill-tile-icon" aria-hidden="true">{s.short}</span>
+              <span className="skill-tile-name">{s.name.replace('Adobe ', '')}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* key makes the bars re-animate each time a program is chosen */}
+        <SkillPanel key={active.id} skill={active} />
+      </section>
     </main>
   );
 }

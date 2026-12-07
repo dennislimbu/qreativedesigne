@@ -28,9 +28,13 @@ function Home() {
     <main className="pond-home">
       <Pond items={pondItems} stickers={stickers}>
         <section className="pond-hero">
-          <p className="home-intro">Welcome to my</p>
-          <h1>Portfolio</h1>
-          <p className="home-categories">Branding / Editorial / Packaging</p>
+          {/* sized to the word "Portfolio" so the lines above and below
+              can line up with its left and right edges */}
+          <div className="pond-hero-title">
+            <p className="home-intro">Welcome to my</p>
+            <h1>Portfolio</h1>
+            <p className="home-categories">Branding / Editorial / Packaging</p>
+          </div>
         </section>
       </Pond>
     </main>

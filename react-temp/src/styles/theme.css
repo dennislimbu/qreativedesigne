@@ -167,9 +167,64 @@ a {
   padding: 0.4rem 0.9rem !important;
 }
 
+.site-nav .nav-link {
+  position: relative;
+  display: inline-block; /* keeps the underline to the text width in the phone menu too */
+  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+/* underline that slides in from the left on hover, and stays on the current page */
+.site-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.15rem;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
 .site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible,
 .site-nav .nav-link.active {
   color: var(--color-primary);
+}
+
+.site-nav .nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link:focus-visible::after,
+.site-nav .nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* logo: small lift and tilt */
+.site-nav .navbar-brand img {
+  transition: transform 0.35s var(--ease);
+}
+
+.site-nav .navbar-brand:hover img {
+  transform: translateY(-2px) rotate(-6deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-link,
+  .site-nav .nav-link::after,
+  .site-nav .navbar-brand img {
+    transition: none;
+  }
+
+  .site-nav .nav-link:hover,
+  .site-nav .navbar-brand:hover img {
+    transform: none;
+  }
 }
 
 .site-nav .navbar-toggler {

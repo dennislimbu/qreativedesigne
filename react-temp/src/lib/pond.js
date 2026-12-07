@@ -231,6 +231,7 @@ export function createPond({ container, cards = [], floaters = [], onSelect, opt
   // ---- size ----
   let W = 0, H = 0, scale = 1, gw = 0, gh = 0;
   let cur, prev, bytes;
+  let drawn = false; // true once the first frame is on screen
 
   const paper = new Image();
   if (opt.paperImage) {
@@ -281,6 +282,8 @@ export function createPond({ container, cards = [], floaters = [], onSelect, opt
       bytes = new Uint8Array(gw * gh);
       gl.uniform2f(u.uTexel, 1 / gw, 1 / gh);
     }
+    // resizing clears the canvas; redraw right away so it never flashes black
+    if (drawn) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   // ---- cards (the "koi") ----
@@ -596,6 +599,10 @@ export function createPond({ container, cards = [], floaters = [], onSelect, opt
       gl.uniform1f(u.uTime, t);
       gl.uniform1f(u.uAmbient, reduced ? 0 : 1);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!drawn) { drawn = true; container.classList.add('pond-drawn'); }
+    } else if (W && !drawn) {
+      drawn = true; // 2D fallback draws straight into the visible canvas
+      container.classList.add('pond-drawn');
     }
     raf = requestAnimationFrame(frame);
   }
@@ -624,7 +631,7 @@ export function createPond({ container, cards = [], floaters = [], onSelect, opt
     container.removeEventListener('focusin', onFocus);
     container.removeEventListener('focusout', onBlur);
     container.style.cursor = '';
-    container.classList.remove('pond-ready', 'pond-gl', 'pond-2d', 'pond-touched');
+    container.classList.remove('pond-ready', 'pond-gl', 'pond-2d', 'pond-touched', 'pond-drawn');
     glState?.gl.getExtension('WEBGL_lose_context')?.loseContext();
     display.remove();
   };

@@ -65,41 +65,44 @@ function About() {
     <main className="about-page">
       <h1 className="about-title">About me</h1>
 
-      <section className="about-intro" aria-label="Introduction">
-        <p className="about-hello">Hi, I’m Quynh-Nhu!</p>
-        <p>
-          A creative, passionate graphic designer who has a love for visual
-          storytelling that brings ideas to life.
-        </p>
-        <p>
-          I’m drawn to the city’s energy, love getting lost in games and books,
-          and always welcome a dog’s company.
-        </p>
-      </section>
+      <div className="about-grid">
+        <section className="about-intro" aria-label="Introduction">
+          <h2 className="about-col-label">Hello</h2>
+          <p className="about-hello">Hi, I’m Quynh-Nhu!</p>
+          <p>
+            A creative, passionate graphic designer who has a love for visual
+            storytelling that brings ideas to life.
+          </p>
+          <p>
+            I’m drawn to the city’s energy, love getting lost in games and books,
+            and always welcome a dog’s company.
+          </p>
+        </section>
 
-      <section className="about-skills" aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="about-skills-title">Software / Skills</h2>
+        <section className="about-skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className="about-col-label">Software / Skills</h2>
 
-        <div className="skill-tiles" role="group" aria-label="Choose a program">
-          {skills.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`skill-tile ${s.id === activeId ? 'is-active' : ''}`}
-              style={{ '--tile-bg': s.bg, '--tile-fg': s.fg }}
-              aria-pressed={s.id === activeId}
-              aria-controls="skill-panel"
-              onClick={() => setActiveId(s.id)}
-            >
-              <span className="skill-tile-icon" aria-hidden="true">{s.short}</span>
-              <span className="skill-tile-name">{s.name.replace('Adobe ', '')}</span>
-            </button>
-          ))}
-        </div>
+          <div className="skill-tiles" role="group" aria-label="Choose a program">
+            {skills.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`skill-tile ${s.id === activeId ? 'is-active' : ''}`}
+                style={{ '--tile-bg': s.bg, '--tile-fg': s.fg }}
+                aria-pressed={s.id === activeId}
+                aria-controls="skill-panel"
+                onClick={() => setActiveId(s.id)}
+              >
+                <span className="skill-tile-icon" aria-hidden="true">{s.short}</span>
+                <span className="skill-tile-name">{s.name.replace('Adobe ', '')}</span>
+              </button>
+            ))}
+          </div>
 
-        {/* key makes the bars re-animate each time a program is chosen */}
-        <SkillPanel key={active.id} skill={active} />
-      </section>
+          {/* key makes the bars re-animate each time a program is chosen */}
+          <SkillPanel key={active.id} skill={active} />
+        </section>
+      </div>
     </main>
   );
 }

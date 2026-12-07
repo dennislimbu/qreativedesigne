@@ -1,40 +1,62 @@
 /* =========================================
    ABOUT PAGE (uses theme.css)
-   One centred column, sized to fit a laptop screen.
+   Title on top, then two columns that share one top line:
+   intro on the left, software and skill bars on the right.
+   Sized to fit a laptop screen.
 ========================================= */
 
 .about-page {
   --footer-space: 76px;
   min-height: calc(100vh - var(--nav-height) - var(--footer-space));
   min-height: calc(100svh - var(--nav-height) - var(--footer-space));
-  width: min(720px, 100%);
+  width: min(1000px, 100%);
   margin: 0 auto;
   padding: clamp(0.5rem, 2vh, 2rem) 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  text-align: center;
 }
 
 .about-title {
-  margin: 0 0 clamp(0.5rem, 1.6vh, 1.2rem);
+  text-align: center;
+  margin: 0 0 clamp(1.2rem, 4.5vh, 2.8rem);
   font-size: clamp(2.5rem, 6vh, 4rem);
   line-height: 1;
+}
+
+
+/* ---------- Two columns ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+/* the small blue label at the top of each column; both sit on the same line */
+.about-col-label {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-primary);
 }
 
 
 /* ---------- Intro ---------- */
 
 .about-intro {
-  max-width: 34rem;
-  margin-bottom: clamp(0.9rem, 3vh, 2rem);
+  padding-top: 0;
 }
 
 .about-intro p {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.9rem;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.65;
 }
 
 .about-intro .about-hello {
@@ -49,23 +71,11 @@
 
 .about-skills {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.about-skills-title {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-sans) !important;
-  font-size: 0.8rem !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase;
-  color: var(--color-primary);
 }
 
 .skill-tiles {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: clamp(0.8rem, 2.5vw, 1.4rem);
   margin-bottom: clamp(0.8rem, 2.4vh, 1.4rem);
 }
@@ -126,7 +136,7 @@
 /* ---------- Skill panel and bars ---------- */
 
 .skill-panel {
-  width: min(460px, 100%);
+  width: 100%;
   padding: 0.9rem 1.3rem 1rem;
   background: rgba(255, 255, 255, 0.55);
   border-radius: 10px;
@@ -232,6 +242,13 @@
 
 
 /* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+}
 
 @media (max-width: 480px) {
   .skill-tiles {

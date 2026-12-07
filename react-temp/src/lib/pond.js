@@ -24,8 +24,9 @@ const DEFAULTS = {
   dropStrength: 360,   // click / tap splash
   rain: true,          // occasional raindrops
   refraction: 0.035,   // how much the waves bend what's underneath
-  cardSpeed: 26,       // cruising speed of the cards, px per second
-  fleeRadius: 170,     // cards swim away from the cursor inside this distance
+  cardSpeed: 20,       // cruising speed of the cards, px per second
+  fleeRadius: 150,     // cards drift away from the cursor inside this distance
+                       // (not while the cursor is on a card or its label)
   // What's under the water: a tiling paper texture (falls back to paperColor)
   paperImage: '/images/theme/paper.webp',
   paperColor: '#f5f2ec',
@@ -209,7 +210,7 @@ function roundRect(ctx, x, y, w, h, r) {
  * @param {HTMLElement[]} [args.floaters]  elements floating on the surface (they make small ripples)
  * @returns {() => void} cleanup
  */
-export function createPond({ container, cards = [], floaters = [], options = {} }) {
+export function createPond({ container, cards = [], floaters = [], onSelect, options = {} }) {
   const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const opt = { ...DEFAULTS, ...options };
   if (reduced) { opt.rain = false; opt.cardSpeed *= 0.3; }
@@ -258,6 +259,7 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
     const dpr = window.devicePixelRatio || 1;
     W = rect.width;
     H = rect.height;
+    readSafeArea();
     scale = Math.min(dpr, 1.5);
     scene.width = Math.round(W * scale);
     scene.height = Math.round(H * scale);
@@ -292,6 +294,7 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
       heading: Math.random() * Math.PI * 2,
       phase: i * 1.7 + Math.random(),
       placed: false,
+      lift: 0,
     };
   });
 
@@ -316,28 +319,75 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
   fish.forEach((f) => f.img.addEventListener('load', () => { if (W) layoutCards(); }));
 
   const pointer = { x: -9999, y: -9999, has: false };
+  let hover = -1;        // index of the card under the cursor/finger, or -1
+  let focusIndex = -1;   // card whose label has keyboard focus
+  let safeTop = 0, safeBottom = 0; // space kept clear for a floating navbar/footer
+
+  function readSafeArea() {
+    const cs = getComputedStyle(container);
+    safeTop = parseFloat(cs.getPropertyValue('--pond-safe-top')) || 0;
+    safeBottom = parseFloat(cs.getPropertyValue('--pond-safe-bottom')) || 0;
+  }
+
+  // Which card is the pointer on? Checks the label and the card itself,
+  // topmost (last drawn) first.
+  function findHover() {
+    if (!pointer.has) return -1;
+    const c = container.getBoundingClientRect();
+    for (let i = fish.length - 1; i >= 0; i--) {
+      const f = fish[i];
+      const pad = 10;
+      if (Math.abs(pointer.x - f.x) < f.w / 2 + pad && Math.abs(pointer.y - f.y) < f.h / 2 + pad) return i;
+      if (f.label) {
+        const r = f.label.getBoundingClientRect();
+        const x = pointer.x + c.left, y = pointer.y + c.top;
+        if (x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad) return i;
+      }
+    }
+    return -1;
+  }
+
+  function setHover(i) {
+    if (i === hover) return;
+    if (hover >= 0) fish[hover].label?.classList.remove('is-active');
+    hover = i;
+    if (hover >= 0) fish[hover].label?.classList.add('is-active');
+    container.style.cursor = hover >= 0 && onSelect ? 'pointer' : '';
+  }
 
   function moveCards(dt, t) {
     const cruise = opt.cardSpeed;
-    for (const f of fish) {
+    const aiming = hover >= 0 || focusIndex >= 0;
+    fish.forEach((f, idx) => {
+      // ease the "lift" of the card you're pointing at
+      const held = idx === hover || idx === focusIndex;
+      f.lift += ((held ? 1 : 0) - f.lift) * Math.min(1, dt * 8);
+      if (held) {
+        // stop so it's easy to click
+        f.vx -= f.vx * Math.min(1, dt * 6);
+        f.vy -= f.vy * Math.min(1, dt * 6);
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        return;
+      }
       // wander: slowly turn left and right
       f.heading += Math.sin(t * 0.25 + f.phase) * 0.6 * dt;
       let ax = (Math.cos(f.heading) * cruise - f.vx) * 0.8;
       let ay = (Math.sin(f.heading) * cruise - f.vy) * 0.8;
 
-      // keep inside the pond (cards may dip a little past the edges)
-      const mx = f.w * 0.2, my = f.h * 0.2;
+      // keep inside the pond, clear of the floating navbar and footer
+      const mx = f.w * 0.45, top = safeTop + f.h * 0.5 + 34, bottom = H - safeBottom - f.h * 0.5;
       if (f.x < mx) ax += (mx - f.x) * 2;
       if (f.x > W - mx) ax -= (f.x - (W - mx)) * 2;
-      if (f.y < my) ay += (my - f.y) * 2;
-      if (f.y > H - my) ay -= (f.y - (H - my)) * 2;
+      if (f.y < top) ay += (top - f.y) * 2;
+      if (f.y > bottom) ay -= (f.y - bottom) * 2;
 
-      // swim away from the cursor
-      if (pointer.has) {
+      // drift away from the cursor, unless the visitor is aiming at a card
+      if (pointer.has && !aiming) {
         const dx = f.x - pointer.x, dy = f.y - pointer.y;
         const d = Math.hypot(dx, dy) || 1;
         if (d < opt.fleeRadius) {
-          const k = (opt.fleeRadius - d) * 9 / d;
+          const k = (opt.fleeRadius - d) * 5 / d;
           ax += dx * k; ay += dy * k;
         }
       }
@@ -363,7 +413,7 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
       }
       f.x += f.vx * dt;
       f.y += f.vy * dt;
-    }
+    });
   }
 
   function drawScene(t) {
@@ -373,16 +423,16 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
     for (const f of fish) {
       if (!f.img.complete || !f.img.naturalWidth) continue;
       const tilt = Math.sin(t * 0.5 + f.phase) * 0.08 + Math.max(-0.25, Math.min(0.25, f.vx * 0.004));
-      const bob = 1 + Math.sin(t * 0.7 + f.phase) * 0.02;
+      const bob = (1 + Math.sin(t * 0.7 + f.phase) * 0.02) * (1 + f.lift * 0.07);
       const w = f.w * bob, h = f.h * bob, pad = Math.max(5, w * 0.05);
       ctx.save();
       ctx.translate(f.x, f.y);
       ctx.rotate(tilt);
       // shadow on the pond floor
       ctx.shadowColor = opt.cardShadow;
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetX = 10;
-      ctx.shadowOffsetY = 16;
+      ctx.shadowBlur = 24 + f.lift * 14;
+      ctx.shadowOffsetX = 10 + f.lift * 6;
+      ctx.shadowOffsetY = 16 + f.lift * 10;
       ctx.fillStyle = opt.cardBorder;
       roundRect(ctx, -w / 2 - pad, -h / 2 - pad, w + pad * 2, h + pad * 2, pad * 1.4);
       ctx.fill();
@@ -409,7 +459,7 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
       // keep the label fully inside the pond so it can always be clicked
       const half = (f.label.offsetWidth || 120) / 2 + 8;
       const lx = Math.min(Math.max(f.x + f.w * 0.15, half), W - half);
-      const ly = Math.min(Math.max(f.y - f.h * 0.5 - 18, 24), H - 24);
+      const ly = Math.min(Math.max(f.y - f.h * 0.5 - 22, safeTop + 24), H - safeBottom - 24);
       f.label.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translate(-50%, -50%)`;
     }
   }
@@ -458,14 +508,40 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
     pointer.x = x; pointer.y = y; pointer.has = true;
     lastInput = performance.now();
   }
+  let down = null;
   function onDown(e) {
     const [x, y] = local(e);
     disturb(x, y, 6, opt.dropStrength);
     pointer.x = x; pointer.y = y; pointer.has = true;
     lastInput = performance.now();
     container.classList.add('pond-touched');
+    setHover(findHover());
+    down = { x, y, card: hover, time: performance.now() };
   }
-  function onLeave() { pointer.has = false; }
+  // A tap or click on a card (not a drag) opens its project. Clicks on the
+  // label itself are handled by the link.
+  function onUp(e) {
+    if (!down || !onSelect) return;
+    const [x, y] = local(e);
+    const isTap = Math.hypot(x - down.x, y - down.y) < 12 && performance.now() - down.time < 600;
+    const onLink = e.target.closest?.('a, button');
+    if (isTap && !onLink && down.card >= 0 && findHover() === down.card) onSelect(down.card);
+    down = null;
+  }
+  function onLeave(e) {
+    // touch: the finger lifting also "leaves"; keep the hover for the tap check first
+    if (e.pointerType === 'touch') { setTimeout(() => { pointer.has = false; setHover(-1); }, 0); return; }
+    pointer.has = false;
+    setHover(-1);
+  }
+  function onFocus(e) {
+    const i = fish.findIndex((f) => f.label === e.target);
+    focusIndex = i;
+  }
+  function onBlur() { focusIndex = -1; }
+  container.addEventListener('pointerup', onUp);
+  container.addEventListener('focusin', onFocus);
+  container.addEventListener('focusout', onBlur);
   container.addEventListener('pointermove', onMove, { passive: true });
   container.addEventListener('pointerdown', onDown, { passive: true });
   container.addEventListener('pointerleave', onLeave);
@@ -486,6 +562,7 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
     const t = (now - start) / 1000;
 
     if (W) {
+      setHover(findHover());
       moveCards(elapsed / 1000, t);
       placeLabels();
       drawScene(t);
@@ -543,6 +620,10 @@ export function createPond({ container, cards = [], floaters = [], options = {} 
     container.removeEventListener('pointerdown', onDown);
     container.removeEventListener('pointerleave', onLeave);
     container.removeEventListener('pointercancel', onLeave);
+    container.removeEventListener('pointerup', onUp);
+    container.removeEventListener('focusin', onFocus);
+    container.removeEventListener('focusout', onBlur);
+    container.style.cursor = '';
     container.classList.remove('pond-ready', 'pond-gl', 'pond-2d', 'pond-touched');
     glState?.gl.getExtension('WEBGL_lose_context')?.loseContext();
     display.remove();

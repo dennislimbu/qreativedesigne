@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPond } from '../lib/pond';
 
 /**
@@ -11,6 +11,7 @@ function Pond({ items, stickers = [], children }) {
   const pondRef = useRef(null);
   const labelRefs = useRef([]);
   const stickerRefs = useRef([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const container = pondRef.current;
@@ -19,8 +20,10 @@ function Pond({ items, stickers = [], children }) {
       container,
       cards: items.map((item, i) => ({ src: item.image, label: labelRefs.current[i] })),
       floaters: stickerRefs.current.filter(Boolean),
+      // clicking/tapping a card opens its project
+      onSelect: (i) => navigate(items[i].href),
     });
-  }, [items]);
+  }, [items, navigate]);
 
   return (
     <div className="pond" ref={pondRef}>
@@ -50,7 +53,7 @@ function Pond({ items, stickers = [], children }) {
 
       {children}
 
-      <p className="pond-hint" aria-hidden="true">move or tap the water</p>
+      <p className="pond-hint" aria-hidden="true">move through the water · tap a project to open it</p>
     </div>
   );
 }

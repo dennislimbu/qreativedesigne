@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -9,9 +10,26 @@ import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import ProjectDetail from './pages/ProjectDetail';
 
+// Marks the page with the current route (e.g. "route-home") so the navbar and
+// footer can float over the pond on the home page, and scrolls to the top on
+// every page change.
+function RouteEffects() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const name = pathname === '/' ? 'home' : pathname.split('/')[1];
+    document.body.classList.add(`route-${name}`);
+    window.scrollTo(0, 0);
+    return () => document.body.classList.remove(`route-${name}`);
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <RouteEffects />
       <Navbar />
 
       <Routes>

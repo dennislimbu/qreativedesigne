@@ -1,83 +1,54 @@
 import '../styles/about.css';
 
-const photos = [
-  {
-    src: '/images/about/Kiki.JPG',
-    alt: 'Kiki',
-    label: 'Kiki',
-    sticker: '★',
-    className: 'about-photo-one',
-  },
-  {
-    src: '/images/about/Me.jpg',
-    alt: 'Me',
-    label: 'Me',
-    sticker: '!',
-    className: 'about-photo-two',
-  },
-  {
-    src: '/images/about/Iced-Milo-Mocha.jpg',
-    alt: 'Iced Milo Mocha',
-    label: 'Iced Milo Mocha',
-    sticker: '♥',
-    className: 'about-photo-three',
-  },
-  {
-    src: '/images/about/Dreamscape.jpg',
-    alt: 'Korea',
-    label: 'Korea',
-    sticker: '✦',
-    className: 'about-photo-four',
-  },
+// Software tiles. To add one, copy a line: `short` is the letters on the
+// tile, `bg` / `fg` its background and letter colours.
+const skills = [
+  { name: 'Adobe Photoshop', short: 'Ps', bg: '#001e36', fg: '#31a8ff' },
+  { name: 'Adobe InDesign', short: 'Id', bg: '#49021f', fg: '#ff3366' },
+  { name: 'Adobe Illustrator', short: 'Ai', bg: '#330000', fg: '#ff9a00' },
+  { name: 'Adobe Premiere Pro', short: 'Pr', bg: '#00005b', fg: '#9999ff' },
 ];
 
 function About() {
   return (
     <main className="about-page">
-      <div className="about-blob"></div>
+      <h1 className="about-title">About me</h1>
 
-      <section className="about-layout">
-        <article className="about-note">
-          <div className="pushpin">
-            <div className="pinhead"></div>
-            <div className="pinbase"></div>
-            <div className="pinshaft"></div>
-            <div className="pinpoint"></div>
-          </div>
-
-          <p className="about-eyebrow">HELLO THERE</p>
-
-          <h1>About Me</h1>
-
-          <p className="about-intro">Hi, I’m Quynh-Nhu!</p>
-
+      <div className="about-grid">
+        <section className="about-text" aria-label="Introduction">
+          <p className="about-hello">Hi, I’m Quynh-Nhu!</p>
           <p>
-            A creative and passionate graphic designer with a love for visual
-            storytelling and bringing ideas to life.
+            A creative, passionate graphic designer who has a love for visual
+            storytelling that brings ideas to life.
+          </p>
+          <p>
+            I’m drawn to the city’s energy, love getting lost in games and books,
+            and always welcome a dog’s company.
           </p>
 
-          <a href="mailto:qreativedesigner@gmail.com" className="about-email">
-            qreativedesigner@gmail.com
-          </a>
-        </article>
+          <figure className="about-photo">
+            <img src="/images/about/me-portrait.webp" alt="Caricature drawing of Quynh-Nhu" />
+          </figure>
+        </section>
 
-        <div className="about-photo-grid">
-          {photos.map((photo) => (
-            <figure
-              className={`about-polaroid ${photo.className}`}
-              key={photo.label}
-            >
-              <span className="about-sticker">{photo.sticker}</span>
-
-              <div className="about-image-wrap">
-                <img src={photo.src} alt={photo.alt} />
-              </div>
-
-              <figcaption>{photo.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+        <section className="about-skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className="about-skills-title">Software / Skills</h2>
+          <ul className="skill-grid">
+            {skills.map((s) => (
+              <li key={s.short} className="skill">
+                <span
+                  className="skill-tile"
+                  style={{ '--tile-bg': s.bg, '--tile-fg': s.fg }}
+                  aria-hidden="true"
+                >
+                  {s.short}
+                </span>
+                <span className="skill-name">{s.name.replace('Adobe ', '')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

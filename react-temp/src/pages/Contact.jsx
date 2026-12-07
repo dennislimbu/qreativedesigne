@@ -2,170 +2,162 @@ import { useState } from 'react';
 import '../styles/contact.css';
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    subject: '',
-    message: '',
-  });
-
-  const [notRobot, setNotRobot] = useState(false);
+  const [isHuman, setIsHuman] = useState(false);
   const [status, setStatus] = useState('');
-  const [statusType, setStatusType] = useState('');
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const name = formData.name.trim();
-    const subject = formData.subject.trim();
-    const message = formData.message.trim();
-
-    if (!name || !subject || !message || !notRobot) {
-      setStatus('Please fill out all fields and confirm you are not a robot.');
-      setStatusType('error');
+    if (!isHuman) {
+      setStatus('Please confirm that you are not a robot.');
       return;
     }
 
-    if (message.length > 650) {
-      setStatus('Message must be 650 characters or less.');
-      setStatusType('error');
-      return;
-    }
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     setStatus('Sending...');
-    setStatusType('sending');
-
-    const endpoint = 'https://formspree.io/f/mgvykppw';
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch('https://formspree.io/f/mgvykppw', {
         method: 'POST',
+        body: formData,
         headers: {
           Accept: 'application/json',
-          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          name,
-          subject,
-          message,
-        }),
       });
 
       if (response.ok) {
-        setStatus('Thank you! Your message has been sent.');
-        setStatusType('success');
-
-        setFormData({
-          name: '',
-          subject: '',
-          message: '',
-        });
-
-        setNotRobot(false);
+        form.reset();
+        setIsHuman(false);
+        setStatus('Message sent successfully. Thank you!');
       } else {
-        setStatus(
-          'There was an error sending your message. Please try again later.'
-        );
-        setStatusType('error');
+        setStatus('Something went wrong. Please try again.');
       }
     } catch {
-      setStatus(
-        'There was an error sending your message. Please try again later.'
-      );
-      setStatusType('error');
+      setStatus('Something went wrong. Please try again.');
     }
   };
 
   return (
     <main className="contact-page">
-      <div className="contact-blob contact-blob-one"></div>
-      <div className="contact-blob contact-blob-two"></div>
+      {/* =====================================
+          BACKGROUND DECORATION
+      ===================================== */}
 
-      <section className="contact-content">
-        <p className="contact-eyebrow">GET IN TOUCH</p>
+      <div className="contact-bg contact-bg-left" aria-hidden="true" />
 
-        <h1>Let’s Work Together!</h1>
+      <div className="contact-bg contact-bg-right" aria-hidden="true" />
 
-        <p className="contact-description">
-          If you'd like to learn more about my work or get in touch, feel free
-          to reach out — I’d love to hear from you!
-        </p>
+      {/* =====================================
+          MAIN CONTENT
+      ===================================== */}
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="contact-field">
-            <label htmlFor="name">Name*</label>
+      <section className="contact-container">
+        {/* =================================
+            LEFT SIDE
+        ================================= */}
 
-            <input
-              id="name"
-              name="name"
-              type="text"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
+        <div className="contact-intro">
+          <p className="contact-eyebrow">CONTACT</p>
+
+          <h1>
+            Let&apos;s
+            <br />
+            work together.
+          </h1>
+
+          <p className="contact-description">
+            Have a project in mind, a collaboration idea or just want to say
+            hello? I&apos;d love to hear from you.
+          </p>
+
+          <a href="mailto:tranquynhnhu883@gmail.com" className="contact-email">
+            tranquynhnhu883@gmail.com
+          </a>
+        </div>
+
+        {/* =================================
+            CONTACT FORM
+        ================================= */}
+
+        <div className="contact-form-wrapper">
+          <div className="contact-form-heading">
+            <span>01</span>
+
+            <p>SEND A MESSAGE</p>
           </div>
 
-          <div className="contact-field">
-            <label htmlFor="subject">Subject*</label>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            {/* NAME */}
 
-            <input
-              id="subject"
-              name="subject"
-              type="text"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <div className="contact-field">
+              <label htmlFor="name">Name</label>
 
-          <div className="contact-field">
-            <label htmlFor="message">Message*</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                required
+              />
+            </div>
 
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              maxLength="650"
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
+            {/* SUBJECT */}
 
-            <span className="character-count">
-              {formData.message.length}/650
-            </span>
-          </div>
+            <div className="contact-field">
+              <label htmlFor="subject">Subject</label>
 
-          <div className="contact-actions">
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="What would you like to talk about?"
+                required
+              />
+            </div>
+
+            {/* MESSAGE */}
+
+            <div className="contact-field">
+              <label htmlFor="message">Message</label>
+
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell me a little about your project..."
+                rows="4"
+                required
+              />
+            </div>
+
+            {/* HUMAN CONFIRMATION */}
+
             <button
               type="button"
-              className={`robot-button ${notRobot ? 'robot-confirmed' : ''}`}
-              onClick={() => setNotRobot((prev) => !prev)}
+              className={`human-check ${isHuman ? 'human-check-active' : ''}`}
+              onClick={() => setIsHuman((current) => !current)}
+              aria-pressed={isHuman}
             >
-              <i
-                className={
-                  notRobot ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
-                }
-              ></i>
+              <span className="human-check-box">
+                {isHuman && <span className="human-check-tick">✓</span>}
+              </span>
 
-              <span>{notRobot ? 'Confirmed' : "I'm not a robot"}</span>
+              <span>I&apos;m not a robot</span>
             </button>
 
-            <button type="submit" className="contact-submit">
-              Send
-            </button>
-          </div>
+            {/* SUBMIT */}
 
-          {status && <p className={`form-status ${statusType}`}>{status}</p>}
-        </form>
+            <div className="contact-submit-row">
+              <button type="submit" className="contact-submit">
+                Send message
+                <span aria-hidden="true">↗</span>
+              </button>
+
+              {status && <p className="contact-status">{status}</p>}
+            </div>
+          </form>
+        </div>
       </section>
     </main>
   );

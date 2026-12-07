@@ -1,31 +1,43 @@
 /* =========================================
-   HOME PAGE
+   HOME
 ========================================= */
 
-.minimal-home {
-  /* Fit between navbar and footer */
-  height: calc(100vh - 90px);
+.water-home {
+  position: relative;
+
+  width: 100%;
+
+  flex: 1;
+
   min-height: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-sizing: border-box;
   overflow: hidden;
 
-  padding: 1rem 2rem;
+  background: #edf6ff;
 
-  background-color: #f7f5ef;
+  isolation: isolate;
 
-  /* Very subtle paper texture */
-  background-image:
-    radial-gradient(
-      rgba(0, 0, 0, 0.018) 1px,
-      transparent 1px
-    );
+  cursor: default;
+}
 
-  background-size: 5px 5px;
+
+/* =========================================
+   WATER CANVAS
+========================================= */
+
+.water-canvas {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  z-index: 0;
+
+  pointer-events: none;
 }
 
 
@@ -33,11 +45,20 @@
    HERO
 ========================================= */
 
-.home-hero-minimal {
-  width: min(1100px, 94%);
+.water-hero {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(1250px, 92%);
+
   height: 100%;
+  min-height: 100%;
+
+  margin: 0 auto;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 }
@@ -47,52 +68,188 @@
    TITLE GROUP
 ========================================= */
 
-.home-title-wrap {
+.water-title-group {
   position: relative;
 
   width: fit-content;
 
-  transform: translateY(-10px);
+  transform: translateY(-1.5rem);
 }
 
 
-/* "Welcome to my" */
+/* =========================================
+   WELCOME MASK
+========================================= */
 
-.home-intro {
-  margin: 0 0 0.25rem 0;
+.welcome-mask {
+  width: fit-content;
+
+  overflow: hidden;
+
+  margin-bottom: 0.7rem;
+
+  padding-top: 0.25rem;
+  padding-bottom: 0.2rem;
+}
+
+
+/* =========================================
+   WELCOME TEXT
+========================================= */
+
+.water-intro {
+  display: flex;
+
+  align-items: baseline;
+
+  margin: 0;
+
+  font-family: "Montserrat", sans-serif;
 
   font-size: clamp(
-    1rem,
-    1.4vw,
-    1.35rem
+    0.95rem,
+    1.2vw,
+    1.2rem
   );
 
   font-weight: 400;
 
   line-height: 1;
 
+  letter-spacing: -0.02em;
+
   color: #111;
 }
 
 
 /* =========================================
-   LARGE PORTFOLIO TITLE
+   INDIVIDUAL WORDS
 ========================================= */
 
-.home-title-wrap h1 {
+.welcome-word {
+  display: inline-block;
+
+  opacity: 0;
+
+  filter: blur(6px);
+
+  transform:
+    translateY(130%)
+    rotate(2deg);
+
+  transform-origin:
+    left bottom;
+
+  will-change:
+    transform,
+    opacity,
+    filter;
+}
+
+
+/* WELCOME */
+
+.welcome-word-1 {
+  animation:
+    welcomeDrawIn
+    1.5s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.45s
+    forwards;
+}
+
+
+/* TO */
+
+.welcome-word-2 {
+  animation:
+    welcomeDrawIn
+    1.25s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.95s
+    forwards;
+}
+
+
+/* MY */
+
+.welcome-word-3 {
+  animation:
+    welcomeDrawIn
+    1.25s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    1.3s
+    forwards;
+}
+
+
+/* =========================================
+   WELCOME DRAW ANIMATION
+========================================= */
+
+@keyframes welcomeDrawIn {
+
+  0% {
+    opacity: 0;
+
+    filter: blur(6px);
+
+    transform:
+      translateY(130%)
+      rotate(2deg);
+  }
+
+
+  20% {
+    opacity: 0.15;
+  }
+
+
+  55% {
+    opacity: 0.8;
+
+    filter: blur(1.5px);
+
+    transform:
+      translateY(18%)
+      rotate(0.3deg);
+  }
+
+
+  100% {
+    opacity: 1;
+
+    filter: blur(0);
+
+    transform:
+      translateY(0)
+      rotate(0);
+  }
+}
+
+
+/* =========================================
+   PORTFOLIO
+========================================= */
+
+.water-title-group h1 {
   margin: 0;
 
+  font-family:
+    "Montserrat",
+    sans-serif;
+
   font-size: clamp(
-    6rem,
-    12vw,
-    11rem
+    7rem,
+    13vw,
+    12rem
   );
 
-  font-weight: 900;
+  font-weight: 800;
 
   line-height: 0.82;
 
-  letter-spacing: -0.07em;
+  letter-spacing: -0.075em;
 
   color: #000;
 
@@ -101,66 +258,37 @@
 
 
 /* =========================================
-   CATEGORY TEXT
+   CATEGORY
 ========================================= */
 
-.home-categories {
+.water-categories {
   position: absolute;
 
   right: 0;
-  bottom: -3.2rem;
+
+  bottom: -4rem;
 
   margin: 0;
 
+  font-family:
+    "Montserrat",
+    sans-serif;
+
   font-size: clamp(
     0.7rem,
-    0.9vw,
+    0.85vw,
     0.9rem
   );
 
-  font-weight: 400;
+  font-weight: 500;
 
-  line-height: 1.15;
+  line-height: 1.4;
 
-  text-align: center;
+  letter-spacing: -0.02em;
+
+  text-align: right;
 
   color: #111;
-}
-
-
-/* =========================================
-   LARGE SCREENS
-========================================= */
-
-@media (min-width: 1400px) {
-
-  .home-title-wrap h1 {
-    font-size: 11rem;
-  }
-
-  .home-intro {
-    font-size: 1.3rem;
-  }
-
-  .home-categories {
-    font-size: 0.85rem;
-  }
-}
-
-
-/* =========================================
-   LAPTOP
-========================================= */
-
-@media (max-width: 1100px) {
-
-  .home-title-wrap h1 {
-    font-size: clamp(
-      5.5rem,
-      12vw,
-      9rem
-    );
-  }
 }
 
 
@@ -168,29 +296,19 @@
    TABLET
 ========================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 
-  .minimal-home {
-    padding: 1rem 1.5rem;
-  }
-
-  .home-title-wrap h1 {
+  .water-title-group h1 {
     font-size: clamp(
-      5rem,
+      5.5rem,
       15vw,
-      8rem
+      8.5rem
     );
   }
 
-  .home-intro {
-    font-size: 1rem;
-  }
 
-  .home-categories {
-    right: 0;
-    bottom: -3rem;
-
-    font-size: 0.75rem;
+  .water-categories {
+    bottom: -3.5rem;
   }
 }
 
@@ -199,48 +317,51 @@
    MOBILE
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 
-  .minimal-home {
-    height: calc(100vh - 80px);
-
-    padding: 1rem;
-  }
-
-  .home-title-wrap {
+  .water-hero {
     width: 100%;
 
-    transform: translateY(-15px);
+    padding:
+      0
+      1.25rem;
   }
 
-  .home-intro {
-    margin-bottom: 0.4rem;
 
-    font-size: 0.95rem;
+  .water-title-group {
+    width: 100%;
+
+    transform:
+      translateY(-1rem);
   }
 
-  .home-title-wrap h1 {
-    /*
-      Keeps Portfolio large while preventing
-      it from going outside the screen.
-    */
+
+  .water-title-group h1 {
     font-size: clamp(
       4rem,
       19vw,
-      6.5rem
+      7rem
     );
 
-    white-space: normal;
+    font-weight: 800;
 
     line-height: 0.88;
+
+    white-space: normal;
   }
 
-  .home-categories {
+
+  .water-intro {
+    font-size: 0.9rem;
+  }
+
+
+  .water-categories {
     position: static;
 
     margin-top: 1rem;
 
-    font-size: 0.7rem;
+    font-size: 0.72rem;
 
     text-align: right;
   }
@@ -248,16 +369,23 @@
 
 
 /* =========================================
-   SMALL MOBILE
+   REDUCED MOTION
 ========================================= */
 
-@media (max-width: 400px) {
+@media (prefers-reduced-motion: reduce) {
 
-  .home-title-wrap h1 {
-    font-size: 18vw;
+  .welcome-word {
+    opacity: 1;
+
+    filter: none;
+
+    transform: none;
+
+    animation: none;
   }
 
-  .home-intro {
-    font-size: 0.85rem;
+
+  .water-canvas {
+    opacity: 0.9;
   }
 }

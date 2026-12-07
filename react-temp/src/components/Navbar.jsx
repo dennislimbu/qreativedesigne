@@ -1,63 +1,38 @@
-import { Link } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
+import '../styles/layout.css';
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg bg-light px-4">
-      <div className="container-fluid">
-        {/* Logo */}
-        <Link className="navbar-brand t" to="/">
-          <img
-            src="/images/home/logo/Q.png"
-            alt="Qreative Designe Logo"
-            style={{
-              height: '38px',
-              width: 'auto',
-              objectFit: 'contain',
-              display: 'inline-block',
-            }}
-          />
+    <header className="site-header">
+      <nav className="minimal-nav">
+        <Link to="/" className="minimal-logo" aria-label="Home">
+          <img src="/images/home/logo/Q.png" alt="QreativeDesign" />
         </Link>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+        <div className="minimal-nav-links">
+          <NavLink
+            to="/projects"
+            className={({ isActive }) => (isActive ? 'nav-active' : '')}
+          >
+            Projects
+          </NavLink>
 
-        {/* Navigation */}
-        <div
-          className="collapse navbar-collapse justify-content-end"
-          id="mainNav"
-        >
-          <ul className="navbar-nav">
-            <li className="nav-item">
-              <Link className="nav-link" to="/projects">
-                Projects
-              </Link>
-            </li>
+          <NavLink
+            to="/about"
+            className={({ isActive }) => (isActive ? 'nav-active' : '')}
+          >
+            About
+          </NavLink>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/about">
-                About
-              </Link>
-            </li>
-
-            <li className="nav-item">
-              <Link className="nav-link" to="/contact">
-                Contact
-              </Link>
-            </li>
-          </ul>
+          <NavLink
+            to="/contact"
+            className={({ isActive }) => (isActive ? 'nav-active' : '')}
+          >
+            Contact
+          </NavLink>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
 

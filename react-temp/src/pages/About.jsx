@@ -1,81 +1,165 @@
 import '../styles/about.css';
 
-const photos = [
-  {
-    src: '/images/about/Kiki.JPG',
-    alt: 'Kiki',
-    label: 'Kiki',
-    sticker: '★',
-    className: 'about-photo-one',
-  },
-  {
-    src: '/images/about/Me.jpg',
-    alt: 'Me',
-    label: 'Me',
-    sticker: '!',
-    className: 'about-photo-two',
-  },
-  {
-    src: '/images/about/Iced-Milo-Mocha.jpg',
-    alt: 'Iced Milo Mocha',
-    label: 'Iced Milo Mocha',
-    sticker: '♥',
-    className: 'about-photo-three',
-  },
-  {
-    src: '/images/about/Dreamscape.jpg',
-    alt: 'Korea',
-    label: 'Korea',
-    sticker: '✦',
-    className: 'about-photo-four',
-  },
-];
-
 function About() {
   return (
     <main className="about-page">
-      <div className="about-blob"></div>
+      {/* =====================================
+          BACKGROUND DECORATION
+      ===================================== */}
 
-      <section className="about-layout">
-        <article className="about-note">
-          <div className="pushpin">
-            <div className="pinhead"></div>
-            <div className="pinbase"></div>
-            <div className="pinshaft"></div>
-            <div className="pinpoint"></div>
+      <div className="about-bg about-bg-left" aria-hidden="true" />
+
+      <div className="about-bg about-bg-right" aria-hidden="true" />
+
+      <div className="about-bg about-bg-center" aria-hidden="true" />
+
+      {/* =====================================
+          ABOUT CONTENT
+      ===================================== */}
+
+      <section className="about-container">
+        {/* PAGE TITLE */}
+
+        <header className="about-header">
+          <p className="about-eyebrow">ABOUT</p>
+
+          <h1>About me</h1>
+        </header>
+
+        {/* =====================================
+            MAIN GRID
+        ===================================== */}
+
+        <div className="about-content">
+          {/* ===================================
+              LEFT SIDE
+          =================================== */}
+
+          <div className="about-left">
+            {/* TEXT */}
+
+            <div className="about-text">
+              <h2>Hi, I’m Quynh-Nhu!</h2>
+
+              <p>
+                I’m a creative and passionate graphic designer with a love for
+                visual storytelling and bringing ideas to life.
+              </p>
+
+              <p>
+                My work focuses on branding, editorial design, packaging and
+                visual identity, with an emphasis on thoughtful ideas, strong
+                typography and memorable visual experiences.
+              </p>
+
+              <a
+                href="mailto:tranquynhnhu883@gmail.com"
+                className="about-email"
+              >
+                tranquynhnhu883@gmail.com
+              </a>
+            </div>
+
+            {/* MAIN PHOTO */}
+
+            <div className="about-image">
+              <img src="/images/about/Me.jpg" alt="Quynh-Nhu" />
+            </div>
           </div>
 
-          <p className="about-eyebrow">HELLO THERE</p>
+          {/* ===================================
+              RIGHT SIDE
+          =================================== */}
 
-          <h1>About Me</h1>
+          <aside className="about-right">
+            {/* =================================
+                SOFTWARE
+            ================================= */}
 
-          <p className="about-intro">Hi, I’m Quynh-Nhu!</p>
+            <div className="about-skill-group">
+              <p className="about-section-number">01</p>
 
-          <p>
-            A creative and passionate graphic designer with a love for visual
-            storytelling and bringing ideas to life.
-          </p>
+              <h3>Software</h3>
 
-          <a href="mailto:qreativedesigner@gmail.com" className="about-email">
-            qreativedesigner@gmail.com
-          </a>
-        </article>
+              <div className="software-grid">
+                {/* ILLUSTRATOR */}
 
-        <div className="about-photo-grid">
-          {photos.map((photo) => (
-            <figure
-              className={`about-polaroid ${photo.className}`}
-              key={photo.label}
-            >
-              <span className="about-sticker">{photo.sticker}</span>
+                <div className="software-item">
+                  <div className="software-logo">
+                    <img
+                      src="/images/about/adobe_Illustrator_Logo.png"
+                      alt="Adobe Illustrator"
+                    />
+                  </div>
 
-              <div className="about-image-wrap">
-                <img src={photo.src} alt={photo.alt} />
+                  <p>Illustrator</p>
+                </div>
+
+                {/* PHOTOSHOP */}
+
+                <div className="software-item">
+                  <div className="software-logo">
+                    <img
+                      src="/images/about/adobe_Photoshop_logo.png"
+                      alt="Adobe Photoshop"
+                    />
+                  </div>
+
+                  <p>Photoshop</p>
+                </div>
+
+                {/* INDESIGN */}
+
+                <div className="software-item">
+                  <div className="software-logo">
+                    <img
+                      src="/images/about/Adobe_primerPro_logo.png"
+                      alt="Adobe Premiere Pro"
+                    />
+                  </div>
+
+                  <p>Premiere Pro</p>
+                </div>
+
+                {/* AFTER EFFECTS */}
+
+                <div className="software-item">
+                  <div className="software-logo">
+                    <img
+                      src="/images/about/adobe-ID-logo.png"
+                      alt="Adobe InDesign"
+                    />
+                  </div>
+
+                  <p>InDesign</p>
+                </div>
               </div>
+            </div>
 
-              <figcaption>{photo.label}</figcaption>
-            </figure>
-          ))}
+            {/* =================================
+                SKILLS
+            ================================= */}
+
+            <div className="about-skill-group">
+              <p className="about-section-number">02</p>
+
+              <h3>Skills</h3>
+
+              <div className="skills-list">
+                <span>Brand Identity</span>
+
+                <span>Typography</span>
+
+                <span>Editorial Design</span>
+
+                <span>Packaging</span>
+
+                <span>Illustration</span>
+
+                <span>Motion Graphics</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
     </main>

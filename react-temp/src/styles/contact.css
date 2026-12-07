@@ -1,0 +1,179 @@
+/* =========================================
+   CONTACT PAGE (uses theme.css)
+========================================= */
+
+.contact-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 8vh, 6rem) 1.5rem;
+}
+
+.contact-layout {
+  width: min(960px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2.5rem, 8vw, 7rem);
+  align-items: start;
+}
+
+
+/* ---------- Left column ---------- */
+
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-intro h1 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  line-height: 1;
+}
+
+.contact-lead {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--color-rust);
+}
+
+.contact-text {
+  max-width: 21rem;
+  margin: 0 0 2.5rem;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+
+.contact-details {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.contact-details li {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.contact-details li > i {
+  width: 1.2rem;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.contact-details a {
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-details a:hover {
+  color: var(--color-rust);
+}
+
+.contact-socials {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-paper-light) !important;
+  font-size: 0.78rem;
+  text-decoration: none !important;
+  transition: background-color 0.2s var(--ease);
+}
+
+.contact-socials a:hover {
+  background: var(--color-rust);
+}
+
+
+/* ---------- Form ---------- */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 4.2rem; /* line the form up with the subheading */
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.contact-form .field-theme {
+  position: relative;
+}
+
+.contact-count {
+  position: absolute;
+  right: 0;
+  bottom: -1.3rem;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.contact-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.contact-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.contact-status.success { color: #4b6b3c; }
+.contact-status.error   { color: var(--color-rust); }
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact-form {
+    padding-top: 0;
+  }
+
+  .contact-details {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
+}

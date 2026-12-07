@@ -1,0 +1,211 @@
+/* =========================================
+   HOME PAGE: INTERACTIVE POND
+   (components/Pond.jsx, lib/pond.js)
+========================================= */
+
+.pond-home {
+  /* fill the space between navbar and footer */
+  height: calc(100vh - var(--nav-height));
+  height: calc(100svh - var(--nav-height));
+  min-height: 460px;
+  padding: 0;
+  position: relative;
+}
+
+.pond {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* shown until the water is ready (and if scripts are off) */
+  background: var(--color-paper) var(--paper-texture);
+  background-size: 512px 512px;
+}
+
+.pond-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+
+/* =========================================
+   TITLE (floats above the water)
+========================================= */
+
+.pond-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  /* a soft paper-coloured halo keeps the text readable over passing cards */
+  text-shadow: 0 0 18px rgba(245, 242, 236, 0.9), 0 0 2px rgba(245, 242, 236, 0.8);
+}
+
+.pond-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(4.2rem, 13vw, 10.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--color-rust);
+}
+
+.pond-hero .home-intro {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-style: italic;
+  color: var(--color-rust);
+}
+
+.pond-hero .home-categories {
+  margin: 1.4rem 0 0;
+  font-size: clamp(0.72rem, 0.9vw, 0.85rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+
+/* =========================================
+   PROJECT LABELS (follow their cards)
+========================================= */
+
+.pond-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pond-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(159, 68, 32, 0.55);
+  background: rgba(250, 248, 244, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--color-rust);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(70, 45, 30, 0.08);
+  white-space: nowrap;
+  pointer-events: auto;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.6s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pond-ready .pond-label {
+  opacity: 1;
+}
+
+.pond-label:hover,
+.pond-label:focus-visible {
+  background: var(--color-rust);
+  border-color: var(--color-rust);
+  color: #fff;
+}
+
+.pond-label span {
+  display: inline-block;
+  margin-left: 0.2rem;
+  font-size: 0.8em;
+}
+
+
+/* =========================================
+   STICKERS FLOATING ON THE SURFACE
+========================================= */
+
+.pond-sticker {
+  position: absolute;
+  z-index: 1;
+  width: clamp(60px, 8vw, 110px);
+  pointer-events: none;
+  filter: drop-shadow(5px 8px 8px rgba(70, 45, 30, 0.25));
+  animation: pond-bob 6s ease-in-out infinite;
+}
+
+.pond-sticker--one   { top: 12%;  right: 9%;  --r: 14deg; }
+.pond-sticker--two   { bottom: 12%; left: 7%; --r: -12deg; animation-delay: -2s; }
+.pond-sticker--three { bottom: 16%; right: 16%; --r: 8deg; animation-delay: -4s; width: clamp(50px, 6vw, 84px); }
+
+@keyframes pond-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-6px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+
+
+/* =========================================
+   HINT
+========================================= */
+
+.pond-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.pond-gl .pond-hint {
+  opacity: 1;
+}
+
+.pond-gl.pond-touched .pond-hint {
+  opacity: 0;
+}
+
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 600px) {
+  .pond-home {
+    height: calc(100vh - var(--nav-height));
+    height: calc(100svh - var(--nav-height));
+  }
+
+  .pond-label {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .pond-sticker--three {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pond-sticker {
+    animation: none;
+    transform: rotate(var(--r, 0deg));
+  }
+}

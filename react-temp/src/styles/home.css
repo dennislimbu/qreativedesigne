@@ -4,10 +4,11 @@
 ========================================= */
 
 .pond-home {
-  /* fill the space between navbar and footer */
-  height: calc(100vh - var(--nav-height));
-  height: calc(100svh - var(--nav-height));
-  min-height: 460px;
+  /* the pond fills the whole screen; the navbar and footer float on top
+     (see "route-home" at the bottom of this file) */
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
   padding: 0;
   position: relative;
 }
@@ -17,6 +18,9 @@
   inset: 0;
   overflow: hidden;
   isolation: isolate;
+  /* space the cards and labels keep clear for the floating navbar/footer */
+  --pond-safe-top: 72;
+  --pond-safe-bottom: 64;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -96,14 +100,17 @@
   position: absolute;
   left: 0;
   top: 0;
-  padding: 0.4rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px; /* comfortable to tap */
+  padding: 0.5rem 1.15rem;
   border-radius: 999px;
   border: 1px solid rgba(159, 68, 32, 0.55);
   background: rgba(250, 248, 244, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--color-rust);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   letter-spacing: 0.03em;
   box-shadow: 0 4px 14px rgba(70, 45, 30, 0.08);
   white-space: nowrap;
@@ -118,6 +125,7 @@
 }
 
 .pond-label:hover,
+.pond-label.is-active,
 .pond-label:focus-visible {
   background: var(--color-rust);
   border-color: var(--color-rust);
@@ -144,9 +152,7 @@
   animation: pond-bob 6s ease-in-out infinite;
 }
 
-.pond-sticker--one   { top: 12%;  right: 9%;  --r: 14deg; }
-.pond-sticker--two   { bottom: 12%; left: 7%; --r: -12deg; animation-delay: -2s; }
-.pond-sticker--three { bottom: 16%; right: 16%; --r: 8deg; animation-delay: -4s; width: clamp(50px, 6vw, 84px); }
+.pond-sticker--stamp { bottom: 15%; right: 7%; --r: 8deg; width: clamp(54px, 6vw, 84px); }
 
 @keyframes pond-bob {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
@@ -161,7 +167,7 @@
 .pond-hint {
   position: absolute;
   left: 50%;
-  bottom: 1.1rem;
+  bottom: 4.4rem; /* above the floating footer */
   z-index: 2;
   margin: 0;
   transform: translateX(-50%);
@@ -188,18 +194,19 @@
 ========================================= */
 
 @media (max-width: 600px) {
-  .pond-home {
-    height: calc(100vh - var(--nav-height));
-    height: calc(100svh - var(--nav-height));
-  }
-
   .pond-label {
-    font-size: 0.72rem;
-    padding: 0.3rem 0.7rem;
+    min-height: 36px;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.85rem;
   }
 
-  .pond-sticker--three {
+  .pond-sticker--stamp {
     display: none;
+  }
+
+  .pond-hint {
+    width: 90%;
+    text-align: center;
   }
 }
 
@@ -208,4 +215,49 @@
     animation: none;
     transform: rotate(var(--r, 0deg));
   }
+}
+
+
+/* =========================================
+   HOME ONLY: navbar and footer float over the pond
+   (App.jsx adds "route-home" to <body> on the home page)
+========================================= */
+
+body.route-home .site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  border-bottom: none;
+  /* soft fade instead of a hard edge */
+  background: linear-gradient(to bottom, rgba(245, 242, 236, 0.85), rgba(245, 242, 236, 0));
+}
+
+/* mobile menu: give the opened list a backdrop so it stays readable */
+body.route-home .site-nav .navbar-collapse.show,
+body.route-home .site-nav .navbar-collapse.collapsing {
+  background: rgba(245, 242, 236, 0.95);
+  border-radius: 6px;
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+body.route-home .site-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  border-top: none;
+  padding: 0.6rem 1rem 0.8rem;
+  background: linear-gradient(to top, rgba(245, 242, 236, 0.85), rgba(245, 242, 236, 0));
+  pointer-events: none; /* let the water underneath react... */
+}
+
+body.route-home .site-footer a {
+  pointer-events: auto; /* ...but keep the icons clickable */
+}
+
+body.route-home #root {
+  position: relative;
 }

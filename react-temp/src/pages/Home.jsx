@@ -20,9 +20,7 @@ const pondItems = projects
   }));
 
 const stickers = [
-  { src: '/images/home/pond/sticker-BowRed.webp', className: 'pond-sticker--one' },
-  { src: '/images/home/pond/sticker-bow.webp', className: 'pond-sticker--two' },
-  { src: '/images/home/pond/sticker-Stamp.webp', className: 'pond-sticker--three' },
+  { src: '/images/home/pond/sticker-Stamp.webp', className: 'pond-sticker--stamp' },
 ];
 
 function Home() {

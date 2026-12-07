@@ -239,3 +239,17 @@ footer.bg-light {
   box-shadow: 0 12px 32px rgba(0,0,0,0.18);
   z-index: 12 !important;
 }
+/* Water ripple background (js/ripple.js) */
+.ripple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+}
+/* The ripple shader draws its own cursor glow, so hide the CSS blob when it runs */
+html.has-ripple .blob {
+  display: none;
+}

@@ -75,8 +75,17 @@
   color: var(--color-primary);
 }
 
+.pond-hero-title {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 100%;
+}
+
 .pond-hero .home-intro {
-  margin: 0 0 0.6rem;
+  align-self: flex-start;           /* in line with the P of Portfolio */
+  margin: 0 0 0.1rem 0.08em;
+  text-align: left;
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, 2vw, 1.8rem);
   font-style: italic;
@@ -84,11 +93,16 @@
 }
 
 .pond-hero .home-categories {
-  margin: 1.4rem 0 0;
+  align-self: flex-end;             /* in line with the o of Portfolio */
+  margin: 0.7rem -0.12em 0 0;     /* letter-spacing adds space after the last letter */
+  text-align: right;
+  /* take the width from "Portfolio" (not the other way round), wrapping on small screens */
+  width: 0;
+  min-width: 100%;
   font-size: clamp(0.72rem, 0.9vw, 0.85rem);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-ink);
+  color: var(--color-primary);
 }
 
 
@@ -266,4 +280,13 @@ body.route-home .site-footer a {
 
 body.route-home #root {
   position: relative;
+}
+
+/* phones: tighter spacing so the categories fit on one line under "Portfolio" */
+@media (max-width: 600px) {
+  .pond-hero .home-categories {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    margin-right: -0.06em;
+  }
 }

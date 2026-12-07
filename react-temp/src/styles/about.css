@@ -62,7 +62,7 @@
 .about-intro .about-hello {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  color: var(--color-primary);
+  color: var(--color-ink);
   margin-bottom: 0.5rem;
 }
 
